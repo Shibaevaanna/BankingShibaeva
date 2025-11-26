@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BankingShibaeva.PaymentPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Платежи">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+
+            <Label Text="Оплата услуг" 
+                   FontSize="20" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+
+            <!-- Выбор услуги -->
+            <Frame BackgroundColor="#F8F9FA" Padding="15">
+                <StackLayout>
+                    <Label Text="Тип услуги:" 
+                           FontAttributes="Bold" />
+                    <Picker x:Name="ServiceTypePicker" 
+                            Title="Выберите услугу">
+                        <Picker.Items>
+                            <x:String>Коммунальные услуги</x:String>
+                            <x:String>Мобильная связь</x:String>
+                            <x:String>Интернет</x:String>
+                            <x:String>Телевидение</x:String>
+                            <x:String>Налоги</x:String>
+                            <x:String>Штрафы ГИБДД</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </StackLayout>
+            </Frame>
+
+            <!-- Счет для списания -->
+            <Frame BackgroundColor="#F8F9FA" Padding="15">
+                <StackLayout>
+                    <Label Text="Со счета:" 
+                           FontAttributes="Bold" />
+                    <Picker x:Name="AccountPicker" 
+                            Title="Выберите счет"
+                            ItemDisplayBinding="{Binding AccountNumber}" />
+                    <Label x:Name="AccountBalance" 
+                           Text="Баланс: 0 ₽" 
+                           FontSize="14" 
+                           TextColor="Gray" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Данные для оплаты -->
+            <Frame BackgroundColor="#F8F9FA" Padding="15">
+                <StackLayout>
+                    <Label Text="Данные для оплаты:" 
+                           FontAttributes="Bold" />
+
+                    <StackLayout x:Name="UtilityFields" IsVisible="False">
+                        <Entry x:Name="UtilityAccountEntry" 
+                               Placeholder="Лицевой счет" />
+                        <Entry x:Name="UtilityAddressEntry" 
+                               Placeholder="Адрес" />
+                    </StackLayout>
+
+                    <StackLayout x:Name="MobileFields" IsVisible="False">
+                        <Entry x:Name="PhoneNumberEntry" 
+                               Placeholder="Номер телефона" 
+                               Keyboard="Telephone" />
+                    </StackLayout>
+
+                    <StackLayout x:Name="InternetFields" IsVisible="False">
+                        <Entry x:Name="InternetAccountEntry" 
+                               Placeholder="Лицевой счет" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Сумма платежа -->
+            <Frame BackgroundColor="#F8F9FA" Padding="15">
+                <StackLayout>
+                    <Label Text="Сумма платежа:" 
+                           FontAttributes="Bold" />
+                    <Entry x:Name="AmountEntry" 
+                           Placeholder="0.00" 
+                           Keyboard="Numeric" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Кнопка оплаты -->
+            <Button x:Name="PayButton" 
+                    Text="Оплатить" 
+                    Clicked="OnPayClicked"
+                    BackgroundColor="#27AE60"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="50" />
+
+            <!-- Шаблоны платежей -->
+            <Frame BackgroundColor="#F8F9FA" Padding="15">
+                <StackLayout>
+                    <Label Text="Частые платежи" 
+                           FontSize="18" 
+                           FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="10" RowSpacing="10">
+                        <Button Grid.Row="0" Grid.Column="0" 
+                                Text="ЖКХ" 
+                                Clicked="OnTemplatePaymentClicked"
+                                BackgroundColor="#3498DB"
+                                TextColor="White" />
+                        <Button Grid.Row="0" Grid.Column="1" 
+                                Text="Мобильная" 
+                                Clicked="OnTemplatePaymentClicked"
+                                BackgroundColor="#3498DB"
+                                TextColor="White" />
+                        <Button Grid.Row="1" Grid.Column="0" 
+                                Text="Интернет" 
+                                Clicked="OnTemplatePaymentClicked"
+                                BackgroundColor="#3498DB"
+                                TextColor="White" />
+                        <Button Grid.Row="1" Grid.Column="1" 
+                                Text="Налоги" 
+                                Clicked="OnTemplatePaymentClicked"
+                                BackgroundColor="#3498DB"
+                                TextColor="White" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

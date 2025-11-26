@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BankingShibaeva.AnalyticsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Аналитика расходов">
+
+    <ScrollView>
+        <StackLayout Padding="15" Spacing="20">
+
+            <!-- Период анализа -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Период анализа:" 
+                           FontAttributes="Bold" />
+                    <Picker x:Name="PeriodPicker" 
+                            SelectedIndex="0">
+                        <Picker.Items>
+                            <x:String>За последний месяц</x:String>
+                            <x:String>За последние 3 месяца</x:String>
+                            <x:String>За последние 6 месяцев</x:String>
+                            <x:String>За последний год</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </StackLayout>
+            </Border>
+
+            <!-- Общая статистика -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Общая статистика" 
+                           FontSize="18" 
+                           FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="10" RowSpacing="10">
+                        <Border Grid.Row="0" Grid.Column="0" 
+                               BackgroundColor="#E8F5E8" 
+                               Padding="10"
+                               Stroke="#27AE60"
+                               StrokeThickness="1">
+                            <StackLayout>
+                                <Label Text="Доходы" 
+                                       FontSize="12" 
+                                       TextColor="Gray" />
+                                <Label x:Name="IncomeLabel" 
+                                       Text="0 ₽" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#27AE60" />
+                            </StackLayout>
+                        </Border>
+
+                        <Border Grid.Row="0" Grid.Column="1" 
+                               BackgroundColor="#FFE8E8" 
+                               Padding="10"
+                               Stroke="#E74C3C"
+                               StrokeThickness="1">
+                            <StackLayout>
+                                <Label Text="Расходы" 
+                                       FontSize="12" 
+                                       TextColor="Gray" />
+                                <Label x:Name="ExpenseLabel" 
+                                       Text="0 ₽" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#E74C3C" />
+                            </StackLayout>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="0" 
+                               BackgroundColor="#E8F0F8" 
+                               Padding="10"
+                               Stroke="#3498DB"
+                               StrokeThickness="1">
+                            <StackLayout>
+                                <Label Text="Сбережения" 
+                                       FontSize="12" 
+                                       TextColor="Gray" />
+                                <Label x:Name="SavingsLabel" 
+                                       Text="0 ₽" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#3498DB" />
+                            </StackLayout>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="1" 
+                               BackgroundColor="#F8F0E8" 
+                               Padding="10"
+                               Stroke="#F39C12"
+                               StrokeThickness="1">
+                            <StackLayout>
+                                <Label Text="Экономия" 
+                                       FontSize="12" 
+                                       TextColor="Gray" />
+                                <Label x:Name="SavingsRateLabel" 
+                                       Text="0%" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#F39C12" />
+                            </StackLayout>
+                        </Border>
+                    </Grid>
+                </StackLayout>
+            </Border>
+
+            <!-- Детализация по категориям -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Расходы по категориям" 
+                           FontSize="18" 
+                           FontAttributes="Bold" />
+                    <CollectionView x:Name="CategoryDetailsView">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="#FFFFFF" Padding="10" Stroke="#DEE2E6" StrokeThickness="1">
+                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                        <Label Grid.Row="0" Grid.Column="0" 
+                                               Text="{Binding Key}" 
+                                               FontAttributes="Bold" />
+                                        <Label Grid.Row="0" Grid.Column="1" 
+                                               Text="{Binding Value, StringFormat='{0:C}'}" 
+                                               TextColor="#E74C3C"
+                                               FontAttributes="Bold" />
+                                        <ProgressBar Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                                     Progress="{Binding Percentage}"
+                                                     ProgressColor="#3498DB" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+            </Border>
+
+            <!-- Топ транзакций -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Крупные расходы" 
+                           FontSize="18" 
+                           FontAttributes="Bold" />
+                    <CollectionView x:Name="TopExpensesView">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="#FFFFFF" Padding="10" Stroke="#DEE2E6" StrokeThickness="1">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <StackLayout Grid.Column="0">
+                                            <Label Text="{Binding Description}" 
+                                                   FontAttributes="Bold" />
+                                            <Label Text="{Binding TransactionDate, StringFormat='{0:dd.MM.yyyy}'}" 
+                                                   FontSize="12" 
+                                                   TextColor="Gray" />
+                                            <Label Text="{Binding MerchantCategory}" 
+                                                   FontSize="12" 
+                                                   TextColor="Gray" />
+                                        </StackLayout>
+                                        <Label Grid.Column="1" 
+                                               Text="{Binding Amount, StringFormat='{0:C}'}" 
+                                               TextColor="#E74C3C"
+                                               FontAttributes="Bold" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+            </Border>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

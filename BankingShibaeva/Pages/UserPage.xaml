@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<TabbedPage x:Class="BankingShibaeva.UserPage"
+            xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            Title="Личный кабинет">
+
+    <!-- Вкладка обзора -->
+    <ContentPage Title="Обзор" IconImageSource="dashboard.png">
+        <ScrollView>
+            <StackLayout Padding="15" Spacing="15">
+
+                <!-- Приветствие -->
+                <Label x:Name="WelcomeLabel" 
+                       FontSize="20" 
+                       FontAttributes="Bold" 
+                       TextColor="#2C3E50" />
+
+                <!-- Общий баланс -->
+                <Frame BackgroundColor="#3498DB" Padding="15">
+                    <StackLayout>
+                        <Label Text="Общий баланс" 
+                               TextColor="White" 
+                               FontSize="16" />
+                        <Label x:Name="TotalBalanceLabel" 
+                               Text="0 ₽" 
+                               TextColor="White" 
+                               FontSize="24" 
+                               FontAttributes="Bold" />
+                    </StackLayout>
+                </Frame>
+
+                <!-- Быстрые действия -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="10" RowSpacing="10">
+                    <Button Grid.Row="0" Grid.Column="0" 
+                            Text="Переводы" 
+                            Clicked="OnTransfersClicked"
+                            BackgroundColor="#27AE60"
+                            TextColor="White" />
+                    <Button Grid.Row="0" Grid.Column="1" 
+                            Text="Платежи" 
+                            Clicked="OnPaymentsClicked"
+                            BackgroundColor="#E74C3C"
+                            TextColor="White" />
+                    <Button Grid.Row="1" Grid.Column="0" 
+                            Text="Карты" 
+                            Clicked="OnCardsClicked"
+                            BackgroundColor="#F39C12"
+                            TextColor="White" />
+                    <Button Grid.Row="1" Grid.Column="1" 
+                            Text="Аналитика" 
+                            Clicked="OnAnalyticsClicked"
+                            BackgroundColor="#9B59B6"
+                            TextColor="White" />
+                </Grid>
+
+                <!-- Последние транзакции -->
+                <Frame BackgroundColor="#F8F9FA" Padding="15">
+                    <StackLayout>
+                        <Label Text="Последние операции" 
+                               FontSize="18" 
+                               FontAttributes="Bold" />
+                        <CollectionView x:Name="RecentTransactionsView">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="10" ColumnDefinitions="*,Auto">
+                                        <StackLayout Grid.Column="0">
+                                            <Label Text="{Binding Description}" 
+                                                   FontAttributes="Bold" />
+                                            <Label Text="{Binding TransactionDate, StringFormat='{0:dd.MM.yyyy HH:mm}'}" 
+                                                   FontSize="12" 
+                                                   TextColor="Gray" />
+                                        </StackLayout>
+                                        <Label Grid.Column="1" 
+                                               Text="{Binding Amount, StringFormat='{0:C}'}" 
+                                               TextColor="{Binding Amount, Converter={StaticResource AmountToColorConverter}}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </StackLayout>
+                </Frame>
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage>
+
+    <!-- Вкладка счетов -->
+    <ContentPage Title="Счета" IconImageSource="account.png">
+        <ScrollView>
+            <StackLayout Padding="15" Spacing="10">
+                <CollectionView x:Name="AccountsView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="#F8F9FA" Padding="15">
+                                <StackLayout>
+                                    <Label Text="{Binding AccountNumber}" 
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding AccountType}" 
+                                           FontSize="14" 
+                                           TextColor="Gray" />
+                                    <Label Text="{Binding Balance, StringFormat='{0:C}'}" 
+                                           FontSize="18" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#27AE60" />
+                                    <Label Text="{Binding Currency}" 
+                                           FontSize="12" 
+                                           TextColor="Gray" />
+                                </StackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage>
+
+    <!-- Вкладка карт -->
+    <ContentPage Title="Карты" IconImageSource="creditcard.png">
+        <ScrollView>
+            <StackLayout Padding="15" Spacing="10">
+                <CollectionView x:Name="CardsView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="#2C3E50" Padding="15">
+                                <StackLayout>
+                                    <Label Text="{Binding CardNumber, Converter={StaticResource CardNumberConverter}}" 
+                                           TextColor="White" 
+                                           FontAttributes="Bold" 
+                                           FontSize="16" />
+                                    <Label Text="{Binding CardHolderName}" 
+                                           TextColor="White" 
+                                           FontSize="14" />
+                                    <Label Text="{Binding ExpiryDate, StringFormat='Действует до: {0:MM/yy}'}" 
+                                           TextColor="White" 
+                                           FontSize="12" />
+                                    <Label Text="{Binding CardType}" 
+                                           TextColor="White" 
+                                           FontSize="12" />
+                                </StackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage>
+
+    <!-- Вкладка кредитов -->
+    <ContentPage Title="Кредиты" IconImageSource="loan.png">
+        <ScrollView>
+            <StackLayout Padding="15" Spacing="10">
+                <CollectionView x:Name="LoansView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="#F8F9FA" Padding="15">
+                                <StackLayout>
+                                    <Label Text="{Binding LoanType}" 
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding Purpose}" 
+                                           FontSize="14" 
+                                           TextColor="Gray" />
+                                    <Label Text="{Binding RemainingAmount, StringFormat='Остаток: {0:C}'}" 
+                                           FontSize="16" 
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding MonthlyPayment, StringFormat='Ежемесячный платеж: {0:C}'}" 
+                                           FontSize="14" />
+                                    <Label Text="{Binding InterestRate, StringFormat='Ставка: {0}%'}" 
+                                           FontSize="14" />
+                                </StackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage>
+
+    <!-- Вкладка вкладов -->
+    <ContentPage Title="Вклады" IconImageSource="deposit.png">
+        <ScrollView>
+            <StackLayout Padding="15" Spacing="10">
+                <CollectionView x:Name="DepositsView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="#F8F9FA" Padding="15">
+                                <StackLayout>
+                                    <Label Text="{Binding DepositType}" 
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding DepositAmount, StringFormat='Сумма: {0:C}'}" 
+                                           FontSize="16" 
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding InterestRate, StringFormat='Ставка: {0}%'}" 
+                                           FontSize="14" />
+                                    <Label Text="{Binding MaturityDate, StringFormat='До: {0:dd.MM.yyyy}'}" 
+                                           FontSize="14" />
+                                    <ProgressBar Progress="{Binding Progress}" />
+                                </StackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage>
+
+</TabbedPage>
