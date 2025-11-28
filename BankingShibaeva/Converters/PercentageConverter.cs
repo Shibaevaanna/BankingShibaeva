@@ -2,13 +2,13 @@
 
 namespace BankingShibaeva.Converters
 {
-    public class PercentageConverter : PercentageConverter
+    public class PercentageConverter : IValueConverter
     {
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            if (value is string cardNumber && cardNumber.Length == 16)
+            if (value is decimal decimalValue)
             {
-                return $"•••• •••• •••• {cardNumber.Substring(12, 4)}";
+                return $"{decimalValue:P2}"; // Форматирует как процент с 2 знаками после запятой
             }
             return value ?? string.Empty;
         }
