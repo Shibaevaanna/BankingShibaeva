@@ -2,7 +2,7 @@
 
 namespace BankingShibaeva.Converters
 {
-    public class CardNumberConverter : IValueConverter
+    public class CardNumberConverter : CardNumberConverter
     {
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
