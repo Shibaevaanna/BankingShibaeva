@@ -6,9 +6,9 @@ namespace BankingShibaeva
     public partial class AdminPage : TabbedPage
     {
         private readonly IDataService _dataService;
-        private List<Client> _allClients;
-        private List<Account> _allAccounts;
-        private List<Transaction> _allTransactions;
+        private List<Models.Client> _allClients = [];
+        private List<Models.Account> _allAccounts = [];
+        private List<Models.Transaction> _allTransactions = [];
 
         public AdminPage(IDataService dataService)
         {
@@ -30,7 +30,7 @@ namespace BankingShibaeva
 
         private void LoadClientsTab()
         {
-            var clientViewModels = _allClients.Select(c => new ClientViewModel(c)).ToList();
+            var clientViewModels = _allClients.Select(c => new AdminClientViewModel(c)).ToList();
             ClientsView.ItemsSource = clientViewModels;
 
             TotalClientsLabel.Text = _allClients.Count.ToString();
@@ -40,7 +40,7 @@ namespace BankingShibaeva
 
         private void LoadAccountsTab()
         {
-            var accountViewModels = _allAccounts.Select(a => new AccountViewModel(a, _allClients)).ToList();
+            var accountViewModels = _allAccounts.Select(a => new AdminAccountViewModel(a, _allClients)).ToList();
             AccountsView.ItemsSource = accountViewModels;
 
             TotalAccountsLabel.Text = _allAccounts.Count.ToString();
@@ -49,7 +49,7 @@ namespace BankingShibaeva
 
         private void LoadTransactionsTab()
         {
-            var transactionViewModels = _allTransactions.Select(t => new TransactionViewModel(t, _allAccounts, _allClients)).ToList();
+            var transactionViewModels = _allTransactions.Select(t => new AdminTransactionViewModel(t, _allAccounts, _allClients)).ToList();
             TransactionsView.ItemsSource = transactionViewModels;
 
             TotalTurnoverLabel.Text = _allTransactions.Sum(t => Math.Abs(t.Amount)).ToString("C");
@@ -60,99 +60,90 @@ namespace BankingShibaeva
         {
             var searchText = e.NewTextValue?.ToLower() ?? "";
             var filteredClients = _allClients.Where(c =>
-                c.FullName.ToLower().Contains(searchText) ||
-                c.Email.ToLower().Contains(searchText) ||
-                c.PhoneNumber.Contains(searchText)
-            ).Select(c => new ClientViewModel(c)).ToList();
+            {
+                string fullName = $"{c.LastName} {c.FirstName} {c.Patronymic}".Trim();
+                return fullName.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                       (c.Email?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                       (c.PhoneNumber?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false);
+            }).Select(c => new AdminClientViewModel(c)).ToList();
 
             ClientsView.ItemsSource = filteredClients;
         }
 
         private async void OnClientDetailsClicked(object sender, EventArgs e)
         {
-            var button = sender as Button;
-            var client = button.BindingContext as ClientViewModel;
-
-            await DisplayAlert("Информация о клиенте",
-                $"Имя: {client.FullName}\nEmail: {client.Email}\nТелефон: {client.PhoneNumber}\nСтатус: {client.ClientStatus}\nДата регистрации: {client.RegistrationDate:dd.MM.yyyy}",
-                "OK");
+            if (sender is Button button && button.BindingContext is AdminClientViewModel client)
+            {
+                await DisplayAlert("Информация о клиенте",
+                    $"Имя: {client.FullName}\nEmail: {client.Email}\nТелефон: {client.PhoneNumber}\nСтатус: {client.ClientStatus}\nДата регистрации: {client.RegistrationDate:dd.MM.yyyy}",
+                    "OK");
+            }
         }
 
         private async void OnBlockClientClicked(object sender, EventArgs e)
         {
-            var button = sender as Button;
-            var client = button.BindingContext as ClientViewModel;
+            if (sender is Button button && button.BindingContext is AdminClientViewModel client)
+            {
+                var action = await DisplayActionSheet($"Клиент: {client.FullName}", "Отмена", null,
+                    client.ClientStatus == "Active" ? "Заблокировать" : "Разблокировать",
+                    "Сбросить пароль",
+                    "Просмотреть операции");
 
-            var action = await DisplayActionSheet($"Клиент: {client.FullName}", "Отмена", null,
-                client.ClientStatus == "Active" ? "Заблокировать" : "Разблокировать",
-                "Сбросить пароль",
-                "Просмотреть операции");
-
-            // Здесь будет логика обработки действий администратора
-            await DisplayAlert("Информация", $"Выбрано действие: {action}", "OK");
+                await DisplayAlert("Информация", $"Выбрано действие: {action}", "OK");
+            }
         }
 
         private void OnApplyFiltersClicked(object sender, EventArgs e)
         {
-            // Применение фильтров для транзакций
             LoadTransactionsTab();
         }
     }
 
-    // ViewModel для клиентов
-    public class ClientViewModel
+    // ========== VIEWMODELS для AdminPage с primary constructors ==========
+
+    public class AdminClientViewModel(Models.Client client)
     {
-        public Client Client { get; set; }
-        public string FullName => $"{Client.LastName} {Client.FirstName} {Client.Patronymic}";
-        public string Email => Client.Email;
-        public string PhoneNumber => Client.PhoneNumber;
-        public DateTime? RegistrationDate => Client.RegistrationDate;
-        public string ClientStatus => Client.ClientStatus;
+        public Models.Client Client { get; } = client;
+        public string FullName => $"{client.LastName} {client.FirstName} {client.Patronymic}".Trim();
+        public string Email => client.Email ?? string.Empty;
+        public string PhoneNumber => client.PhoneNumber ?? string.Empty;
+        public DateTime? RegistrationDate => client.RegistrationDate;
+        public string ClientStatus => client.ClientStatus ?? "Unknown";
         public Color StatusColor => ClientStatus == "Active" ? Color.FromArgb("#27AE60") : Color.FromArgb("#E74C3C");
         public string BlockButtonText => ClientStatus == "Active" ? "Заблокировать" : "Разблокировать";
         public Color BlockButtonColor => ClientStatus == "Active" ? Color.FromArgb("#E74C3C") : Color.FromArgb("#27AE60");
-
-        public ClientViewModel(Client client)
-        {
-            Client = client;
-        }
     }
 
-    // ViewModel для счетов
-    public class AccountViewModel
+    public class AdminAccountViewModel(Models.Account account, List<Models.Client> clients)
     {
-        public Account Account { get; set; }
-        public Client Client { get; set; }
-        public string AccountNumber => Account.AccountNumber;
-        public decimal? Balance => Account.Balance;
-        public string AccountType => Account.AccountType;
-        public string AccountStatus => Account.AccountStatus;
+        public Models.Account Account { get; } = account;
+        public Models.Client? Client { get; } = clients.FirstOrDefault(c => c.ClientId == account.ClientId);
+        public string AccountNumber => account.AccountNumber ?? string.Empty;
+        public decimal? Balance => account.Balance;
+        public string AccountType => account.AccountType ?? string.Empty;
+        public string AccountStatus => account.AccountStatus ?? "Unknown";
         public Color StatusColor => AccountStatus == "Active" ? Color.FromArgb("#27AE60") : Color.FromArgb("#E74C3C");
-
-        public AccountViewModel(Account account, List<Client> clients)
-        {
-            Account = account;
-            Client = clients.FirstOrDefault(c => c.ClientId == account.ClientId);
-        }
     }
 
-    // ViewModel для транзакций
-    public class TransactionViewModel
+    public class AdminTransactionViewModel
     {
-        public Transaction Transaction { get; set; }
-        public Account Account { get; set; }
-        public Client Client { get; set; }
-        public string Description => Transaction.Description;
-        public DateTime? TransactionDate => Transaction.TransactionDate;
-        public decimal Amount => Transaction.Amount;
-        public string TransactionStatus => Transaction.TransactionStatus;
-        public Color StatusColor => TransactionStatus == "Completed" ? Color.FromArgb("#27AE60") : Color.FromArgb("#E74C3C");
+        private readonly Models.Account? _account;
+        private readonly Models.Client? _client;
 
-        public TransactionViewModel(Transaction transaction, List<Account> accounts, List<Client> clients)
+        public AdminTransactionViewModel(Models.Transaction transaction, List<Models.Account> accounts, List<Models.Client> clients)
         {
             Transaction = transaction;
-            Account = accounts.FirstOrDefault(a => a.AccountId == transaction.AccountId);
-            Client = clients.FirstOrDefault(c => c.ClientId == Account?.ClientId);
+            _account = accounts.FirstOrDefault(a => a.AccountId == transaction.AccountId);
+            _client = clients.FirstOrDefault(c => c.ClientId == _account?.ClientId);
         }
+
+        public Models.Transaction Transaction { get; }
+        public Models.Account? Account => _account;
+        public Models.Client? Client => _client;
+        public string Description => Transaction.Description ?? string.Empty;
+        public DateTime? TransactionDate => Transaction.TransactionDate;
+        public decimal Amount => Transaction.Amount;
+        public string TransactionStatus => Transaction.TransactionStatus ?? "Unknown";
+        public Color StatusColor => TransactionStatus == "Completed" ? Color.FromArgb("#27AE60") : Color.FromArgb("#E74C3C");
     }
 }

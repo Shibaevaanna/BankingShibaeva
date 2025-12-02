@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BankingShibaeva.CreditApplicationPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Заявка на кредит">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+
+            <Label Text="Заявка на кредит" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+
+            <!-- Тип кредита -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Тип кредита:" 
+                           FontAttributes="Bold" />
+                    <Picker x:Name="CreditTypePicker">
+                        <Picker.Items>
+                            <x:String>Потребительский</x:String>
+                            <x:String>Ипотечный</x:String>
+                            <x:String>Автокредит</x:String>
+                            <x:String>Кредит на образование</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </StackLayout>
+            </Border>
+
+            <!-- Сумма кредита -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Сумма кредита:" 
+                           FontAttributes="Bold" />
+                    <Entry x:Name="AmountEntry" 
+                           Placeholder="0.00"
+                           Keyboard="Numeric" />
+                    <Slider x:Name="AmountSlider"
+                            Minimum="10000"
+                            Maximum="5000000"
+                            Value="100000"
+                            ValueChanged="OnAmountSliderChanged" />
+                    <Label x:Name="AmountLabel" 
+                           Text="100 000 ₽"
+                           HorizontalOptions="Center" />
+                </StackLayout>
+            </Border>
+
+            <!-- Срок кредита -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Срок кредита (месяцев):" 
+                           FontAttributes="Bold" />
+                    <Entry x:Name="TermEntry" 
+                           Placeholder="12"
+                           Keyboard="Numeric"
+                           Text="12" />
+                    <Slider x:Name="TermSlider"
+                            Minimum="6"
+                            Maximum="240"
+                            Value="12"
+                            ValueChanged="OnTermSliderChanged" />
+                    <Label x:Name="TermLabel" 
+                           Text="12 месяцев"
+                           HorizontalOptions="Center" />
+                </StackLayout>
+            </Border>
+
+            <!-- Цель кредита -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Цель кредита:" 
+                           FontAttributes="Bold" />
+                    <Editor x:Name="PurposeEditor" 
+                            Placeholder="Опишите цель получения кредита"
+                            HeightRequest="100" />
+                </StackLayout>
+            </Border>
+
+            <!-- Расчет платежа -->
+            <Border BackgroundColor="#E8F5E8" Padding="15" Stroke="#27AE60" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Расчет платежа" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#27AE60" />
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="*,*,*,*" 
+                          ColumnSpacing="10" RowSpacing="5">
+
+                        <Label Grid.Row="0" Grid.Column="0" 
+                               Text="Ежемесячный платеж:" />
+                        <Label Grid.Row="0" Grid.Column="1" 
+                               x:Name="MonthlyPaymentLabel"
+                               Text="0 ₽"
+                               FontAttributes="Bold" />
+
+                        <Label Grid.Row="1" Grid.Column="0" 
+                               Text="Общая сумма выплат:" />
+                        <Label Grid.Row="1" Grid.Column="1" 
+                               x:Name="TotalPaymentLabel"
+                               Text="0 ₽"
+                               FontAttributes="Bold" />
+
+                        <Label Grid.Row="2" Grid.Column="0" 
+                               Text="Переплата:" />
+                        <Label Grid.Row="2" Grid.Column="1" 
+                               x:Name="OverpaymentLabel"
+                               Text="0 ₽"
+                               FontAttributes="Bold" />
+
+                        <Label Grid.Row="3" Grid.Column="0" 
+                               Text="Ставка:" />
+                        <Label Grid.Row="3" Grid.Column="1" 
+                               x:Name="InterestRateLabel"
+                               Text="12%"
+                               FontAttributes="Bold" />
+                    </Grid>
+                </StackLayout>
+            </Border>
+
+            <!-- Кнопка подачи заявки -->
+            <Button x:Name="SubmitButton" 
+                    Text="Подать заявку" 
+                    Clicked="OnSubmitClicked"
+                    BackgroundColor="#3498DB"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="50" />
+
+            <!-- Информация -->
+            <Border BackgroundColor="#FFF3CD" Padding="15" Stroke="#FFEEBA" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Информация:" 
+                           FontAttributes="Bold" 
+                           TextColor="#856404" />
+                    <Label Text="• Решение по заявке будет в течение 1-3 рабочих дней" 
+                           FontSize="12" 
+                           TextColor="#856404" />
+                    <Label Text="• С вами свяжется менеджер банка" 
+                           FontSize="12" 
+                           TextColor="#856404" />
+                    <Label Text="• Подготовьте документы: паспорт, справка о доходах" 
+                           FontSize="12" 
+                           TextColor="#856404" />
+                </StackLayout>
+            </Border>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

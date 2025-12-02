@@ -20,7 +20,7 @@
                    TextColor="#7F8C8D" />
 
             <!-- Форма входа -->
-            <Frame BackgroundColor="#F8F9FA" Padding="15" BorderColor="#DEE2E6">
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
                 <StackLayout Spacing="10">
                     <Label Text="Вход в систему" 
                            FontSize="18" 
@@ -56,15 +56,21 @@
                                  IsVisible="False" 
                                  Spacing="10">
 
-                        <Entry x:Name="RegisterUsernameEntry" 
-                               Placeholder="Логин" />
+                        <Entry x:Name="RegisterCardNumberEntry" 
+                               Placeholder="Номер карты (16 цифр)"
+                               Keyboard="Numeric" />
 
-                        <Entry x:Name="RegisterPasswordEntry" 
-                               Placeholder="Пароль" 
-                               IsPassword="True" />
+                        <Entry x:Name="RegisterPhoneEntry" 
+                               Placeholder="Номер телефона"
+                               Keyboard="Telephone" />
+
+                        <DatePicker x:Name="RegisterBirthDatePicker"
+                                    Format="dd.MM.yyyy"
+                                    Date="2000-01-01" />
 
                         <Entry x:Name="RegisterEmailEntry" 
-                               Placeholder="Email" />
+                               Placeholder="Email (необязательно)"
+                               Keyboard="Email" />
 
                         <Button x:Name="RegisterButton" 
                                 Text="Зарегистрироваться" 
@@ -72,12 +78,25 @@
                                 BackgroundColor="#27AE60"
                                 TextColor="White"
                                 CornerRadius="10" />
+
+                        <!-- Блок с результатом регистрации -->
+                        <StackLayout x:Name="RegistrationResult" 
+                                     IsVisible="False"
+                                     Spacing="5">
+                            <Label x:Name="ResultLabel" 
+                                   FontAttributes="Bold" />
+                            <Label x:Name="UsernameLabel" />
+                            <Label x:Name="PasswordLabel" />
+                            <Label Text="Сохраните эти данные!" 
+                                   FontSize="12" 
+                                   TextColor="Red" />
+                        </StackLayout>
                     </StackLayout>
                 </StackLayout>
-            </Frame>
+            </Border>
 
             <!-- Информация о тестовых пользователях -->
-            <Frame BackgroundColor="#FFF3CD" Padding="15" BorderColor="#FFEEBA">
+            <Border BackgroundColor="#FFF3CD" Padding="15" Stroke="#FFEEBA" StrokeThickness="1">
                 <StackLayout Spacing="5">
                     <Label Text="Тестовые пользователи:" 
                            FontAttributes="Bold" 
@@ -88,8 +107,11 @@
                     <Label Text="admin / admin123 - Администратор" 
                            FontSize="14" 
                            TextColor="#856404" />
+                    <Label Text="Для регистрации используйте данные существующего клиента" 
+                           FontSize="12" 
+                           TextColor="#856404" />
                 </StackLayout>
-            </Frame>
+            </Border>
 
         </StackLayout>
     </ScrollView>

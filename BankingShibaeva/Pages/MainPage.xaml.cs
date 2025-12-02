@@ -1,16 +1,19 @@
 ﻿using BankingShibaeva.Models;
 using BankingShibaeva.Services;
+using BankingShibaeva.Pages;
 
 namespace BankingShibaeva
 {
     public partial class MainPage : ContentPage
     {
         private readonly IAuthService _authService;
+        private readonly IDataService _dataService;
 
-        public MainPage(IAuthService authService)
+        public MainPage(IAuthService authService, IDataService dataService)
         {
             InitializeComponent();
             _authService = authService;
+            _dataService = dataService;
         }
 
         private async void OnLoginClicked(object sender, EventArgs e)
@@ -30,11 +33,11 @@ namespace BankingShibaeva
             {
                 if (user.UserRole == "Admin")
                 {
-                    await Navigation.PushAsync(new AdminPage());
+                    await Navigation.PushAsync(new AdminPage(_dataService));
                 }
                 else
                 {
-                    await Navigation.PushAsync(new UserPage());
+                    await Navigation.PushAsync(new Pages.UserPage(_authService, _dataService));
                 }
             }
             else
@@ -46,39 +49,51 @@ namespace BankingShibaeva
         private void OnToggleRegisterClicked(object sender, EventArgs e)
         {
             RegisterForm.IsVisible = !RegisterForm.IsVisible;
+            RegistrationResult.IsVisible = false;
             ToggleRegisterButton.Text = RegisterForm.IsVisible ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться";
         }
 
         private async void OnRegisterClicked(object sender, EventArgs e)
         {
-            var username = RegisterUsernameEntry.Text;
-            var password = RegisterPasswordEntry.Text;
+            var cardNumber = RegisterCardNumberEntry.Text;
+            var phoneNumber = RegisterPhoneEntry.Text;
+            var birthDate = RegisterBirthDatePicker.Date;
             var email = RegisterEmailEntry.Text;
 
-            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(email))
+            if (string.IsNullOrWhiteSpace(cardNumber) || cardNumber.Length != 16 ||
+                string.IsNullOrWhiteSpace(phoneNumber) || birthDate == default)
             {
-                await DisplayAlert("Ошибка", "Заполните все поля", "OK");
+                await DisplayAlert("Ошибка", "Заполните все обязательные поля:\n- Номер карты (16 цифр)\n- Номер телефона\n- Дата рождения", "OK");
                 return;
             }
 
-            var newUser = new User
+            var model = new RegistrationModel
             {
-                Username = username,
-                PasswordHash = password,
-                Email = email,
-                UserRole = "User",
-                IsActive = true,
-                CreatedDate = DateTime.Now
+                CardNumber = cardNumber,
+                PhoneNumber = phoneNumber,
+                BirthDate = DateOnly.FromDateTime(birthDate),
+                Email = email
             };
 
-            if (_authService.Register(newUser))
+            var result = _authService.Register(model);
+
+            if (result.success)
             {
-                await DisplayAlert("Успех", "Регистрация прошла успешно", "OK");
-                OnToggleRegisterClicked(sender, e);
+                RegistrationResult.IsVisible = true;
+                ResultLabel.Text = "Регистрация успешна!";
+                ResultLabel.TextColor = Color.FromArgb("#27AE60");
+                UsernameLabel.Text = $"Логин: {result.username}";
+                PasswordLabel.Text = $"Временный пароль: {result.password}";
+
+                await DisplayAlert("Успех",
+                    $"Регистрация прошла успешно!\n\nЛогин: {result.username}\nПароль: {result.password}\n\nСохраните эти данные!",
+                    "OK");
             }
             else
             {
-                await DisplayAlert("Ошибка", "Пользователь с таким логином уже существует", "OK");
+                await DisplayAlert("Ошибка",
+                    "Регистрация не удалась. Попробуйте позже.",
+                    "OK");
             }
         }
     }

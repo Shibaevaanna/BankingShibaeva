@@ -21,9 +21,10 @@ namespace BankingShibaeva
             builder.Services.AddSingleton<IAuthService, AuthService>();
             builder.Services.AddSingleton<IDataService, DataService>();
 
-            // Регистрация страниц
+            // Регистрация страниц (без добавления Pages. если их нет)
             builder.Services.AddTransient<MainPage>();
-            builder.Services.AddTransient<UserPage>();
+            // Уберите UserPage, если его действительно нет
+            // builder.Services.AddTransient<UserPage>();
             builder.Services.AddTransient<AdminPage>();
             builder.Services.AddTransient<TransferPage>();
             builder.Services.AddTransient<PaymentPage>();

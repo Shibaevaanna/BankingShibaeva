@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BankingShibaeva.Pages.CardApplicationPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Заявка на карту">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+
+            <Label Text="Заявка на новую карту" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+
+            <!-- Тип карты -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Тип карты:" 
+                           FontAttributes="Bold" />
+                    <Picker x:Name="CardTypePicker">
+                        <Picker.Items>
+                            <x:String>Дебетовая</x:String>
+                            <x:String>Кредитная</x:String>
+                            <x:String>Премиальная</x:String>
+                            <x:String>Молодежная</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </StackLayout>
+            </Border>
+
+            <!-- Валюта карты -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Валюта карты:" 
+                           FontAttributes="Bold" />
+                    <Picker x:Name="CurrencyPicker">
+                        <Picker.Items>
+                            <x:String>RUB - Российский рубль</x:String>
+                            <x:String>USD - Доллар США</x:String>
+                            <x:String>EUR - Евро</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </StackLayout>
+            </Border>
+
+            <!-- Имя на карте -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Имя на карте (латиницей):" 
+                           FontAttributes="Bold" />
+                    <Entry x:Name="CardNameEntry" 
+                           Placeholder="IVAN IVANOV" />
+                </StackLayout>
+            </Border>
+
+            <!-- Дополнительные услуги -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Дополнительные услуги:" 
+                           FontAttributes="Bold" />
+
+                    <StackLayout>
+                        <HorizontalStackLayout>
+                            <CheckBox x:Name="SmsNotificationCheck"
+                                      IsChecked="True" />
+                            <Label Text="SMS-уведомления" 
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout>
+                            <CheckBox x:Name="InsuranceCheck"
+                                      IsChecked="False" />
+                            <Label Text="Страхование карты" 
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout>
+                            <CheckBox x:Name="CashbackCheck"
+                                      IsChecked="True" />
+                            <Label Text="Кэшбек 1%" 
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </StackLayout>
+                </StackLayout>
+            </Border>
+
+            <!-- Выбор дизайна -->
+            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Дизайн карты:" 
+                           FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" 
+                          ColumnSpacing="10" RowSpacing="10">
+
+                        <Border Grid.Row="0" Grid.Column="0"
+                                BackgroundColor="#2C3E50"
+                                Padding="10"
+                                Stroke="#3498DB"
+                                StrokeThickness="2">
+                            <Label Text="Классический"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+
+                        <Border Grid.Row="0" Grid.Column="1"
+                                BackgroundColor="#E74C3C"
+                                Padding="10"
+                                Stroke="#FF0000"
+                                StrokeThickness="1">
+                            <Label Text="Премиум"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="0"
+                                BackgroundColor="#27AE60"
+                                Padding="10"
+                                Stroke="#2ECC71"
+                                StrokeThickness="1">
+                            <Label Text="Зеленая"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="1"
+                                BackgroundColor="#9B59B6"
+                                Padding="10"
+                                Stroke="#8E44AD"
+                                StrokeThickness="1">
+                            <Label Text="Фиолетовая"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                </StackLayout>
+            </Border>
+
+            <!-- Стоимость обслуживания -->
+            <Border BackgroundColor="#FFE8E8" Padding="15" Stroke="#E74C3C" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Стоимость обслуживания:" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#E74C3C" />
+
+                    <Grid ColumnDefinitions="*,*" RowSpacing="5">
+                        <Label Text="Ежегодное обслуживание:" />
+                        <Label Text="0 ₽"
+                               x:Name="AnnualFeeLabel"
+                               FontAttributes="Bold" />
+
+                        <Label Text="Выпуск карты:" />
+                        <Label Text="0 ₽"
+                               x:Name="IssueFeeLabel"
+                               FontAttributes="Bold" />
+                    </Grid>
+                </StackLayout>
+            </Border>
+
+            <!-- Кнопка подачи заявки -->
+            <Button x:Name="SubmitButton" 
+                    Text="Подать заявку" 
+                    Clicked="OnSubmitClicked"
+                    BackgroundColor="#3498DB"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="50" />
+
+            <!-- Информация о доставке -->
+            <Border BackgroundColor="#FFF3CD" Padding="15" Stroke="#FFEEBA" StrokeThickness="1">
+                <StackLayout>
+                    <Label Text="Информация о доставке:" 
+                           FontAttributes="Bold" 
+                           TextColor="#856404" />
+                    <Label Text="• Карта будет доставлена в отделение банка" 
+                           FontSize="12" 
+                           TextColor="#856404" />
+                    <Label Text="• Срок изготовления: 7-14 рабочих дней" 
+                           FontSize="12" 
+                           TextColor="#856404" />
+                    <Label Text="• При получении потребуется паспорт" 
+                           FontSize="12" 
+                           TextColor="#856404" />
+                </StackLayout>
+            </Border>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

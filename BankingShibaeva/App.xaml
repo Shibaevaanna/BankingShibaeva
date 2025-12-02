@@ -1,12 +1,19 @@
-﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+﻿<?xml version="1.0" encoding="UTF-8" ?>
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:BankingShibaeva"
+             xmlns:converters="clr-namespace:BankingShibaeva.Converters"
              x:Class="BankingShibaeva.App">
+
     <Application.Resources>
         <ResourceDictionary>
-            <local:AmountToColorConverter x:Key="AmountToColorConverter" />
-            <local:CardNumberConverter x:Key="CardNumberConverter" />
+            <!-- Общие ресурсы, если нужны -->
+
+            <!-- Конвертеры для использования во всем приложении -->
+            <converters:AmountToColorConverter x:Key="AmountToColorConverter" />
+            <converters:CardNumberConverter x:Key="CardNumberConverter" />
+            <converters:PercentageConverter x:Key="PercentageConverter" />
+
+            <!-- Стили, если есть -->
         </ResourceDictionary>
     </Application.Resources>
 </Application>

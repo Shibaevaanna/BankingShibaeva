@@ -1,10 +1,18 @@
-﻿namespace BankingShibaeva.Extensions
+﻿using BankingShibaeva.Models;
+
+namespace BankingShibaeva.Extensions
 {
     public static class ClientExtensions
     {
-        public static string GetFullName(this Models.Client client)
+        public static string FullName(this Client client)
         {
-            return $"{client.LastName} {client.FirstName} {client.Patronymic}".Trim();
+            if (client == null) return string.Empty;
+
+            var fullName = $"{client.LastName} {client.FirstName}";
+            if (!string.IsNullOrWhiteSpace(client.Patronymic))
+                fullName += $" {client.Patronymic}";
+
+            return fullName.Trim();
         }
     }
 }
