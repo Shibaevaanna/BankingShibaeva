@@ -8,25 +8,30 @@
         <StackLayout Padding="20" Spacing="15">
 
             <!-- Заголовок -->
-            <Label Text="BankingShibaeva" 
+            <Label Text="" 
                    FontSize="28" 
                    FontAttributes="Bold" 
                    HorizontalOptions="Center"
                    TextColor="#2C3E50" />
 
-            <Label Text="Добро пожаловать!" 
+            <Label Text="Добро пожаловать в онлайн-банк!" 
                    FontSize="20" 
                    HorizontalOptions="Center"
                    TextColor="#7F8C8D" />
 
-            <!-- Форма входа -->
-            <Border BackgroundColor="#F8F9FA" Padding="15" Stroke="#DEE2E6" StrokeThickness="1">
+            <!-- Форма входа / регистрации -->
+            <Border BackgroundColor="#F8F9FA" 
+                    Padding="15" 
+                    Stroke="#DEE2E6" 
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10">
                 <StackLayout Spacing="10">
                     <Label Text="Вход в систему" 
                            FontSize="18" 
                            FontAttributes="Bold" 
                            TextColor="#2C3E50" />
 
+                    <!-- Поля входа -->
                     <Entry x:Name="UsernameEntry" 
                            Placeholder="Логин" 
                            Text="user" />
@@ -43,7 +48,7 @@
                             TextColor="White"
                             CornerRadius="10" />
 
-                    <!-- Переключение между входом и регистрацией -->
+                    <!-- Кнопка переключения на регистрацию -->
                     <Button x:Name="ToggleRegisterButton" 
                             Text="Нет аккаунта? Зарегистрироваться" 
                             Clicked="OnToggleRegisterClicked"
@@ -51,7 +56,7 @@
                             TextColor="#3498DB"
                             BorderColor="Transparent" />
 
-                    <!-- Форма регистрации (скрыта по умолчанию) -->
+                    <!-- Форма регистрации (по умолчанию скрыта) -->
                     <StackLayout x:Name="RegisterForm" 
                                  IsVisible="False" 
                                  Spacing="10">
@@ -72,6 +77,25 @@
                                Placeholder="Email (необязательно)"
                                Keyboard="Email" />
 
+                        <!-- Чекбокс согласия на обработку персональных данных -->
+                        <StackLayout Orientation="Horizontal" Spacing="10">
+                            <CheckBox x:Name="ConsentCheckBox" />
+                            <Label Text="Я согласен на обработку моих персональных данных"
+                                   VerticalOptions="Center"
+                                   TextColor="#2C3E50" />
+                        </StackLayout>
+
+                        <!-- Кнопка показа текста согласия -->
+                        <Button x:Name="ShowConsentButton"
+                                Text="Показать текст согласия"
+                                Clicked="OnShowConsentClicked"
+                                BackgroundColor="#6C757D"
+                                TextColor="White"
+                                CornerRadius="8"
+                                HorizontalOptions="Start"
+                                WidthRequest="200" />
+
+                        <!-- Кнопка регистрации -->
                         <Button x:Name="RegisterButton" 
                                 Text="Зарегистрироваться" 
                                 Clicked="OnRegisterClicked"
@@ -79,7 +103,7 @@
                                 TextColor="White"
                                 CornerRadius="10" />
 
-                        <!-- Блок с результатом регистрации -->
+                        <!-- Блок с результатом регистрации (логин/пароль) -->
                         <StackLayout x:Name="RegistrationResult" 
                                      IsVisible="False"
                                      Spacing="5">
@@ -95,23 +119,7 @@
                 </StackLayout>
             </Border>
 
-            <!-- Информация о тестовых пользователях -->
-            <Border BackgroundColor="#FFF3CD" Padding="15" Stroke="#FFEEBA" StrokeThickness="1">
-                <StackLayout Spacing="5">
-                    <Label Text="Тестовые пользователи:" 
-                           FontAttributes="Bold" 
-                           TextColor="#856404" />
-                    <Label Text="user / user123 - Клиент" 
-                           FontSize="14" 
-                           TextColor="#856404" />
-                    <Label Text="admin / admin123 - Администратор" 
-                           FontSize="14" 
-                           TextColor="#856404" />
-                    <Label Text="Для регистрации используйте данные существующего клиента" 
-                           FontSize="12" 
-                           TextColor="#856404" />
-                </StackLayout>
-            </Border>
+            <!-- Блок тестовых пользователей удалён -->
 
         </StackLayout>
     </ScrollView>
